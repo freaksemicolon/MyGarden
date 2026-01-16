@@ -1,0 +1,73 @@
+#:import dp kivy.metrics.dp
+
+<loginRoundInput@BoxLayout>:
+    text: ""
+    hint_text: ""
+    size_hint: 1, None
+    height: dp(52)
+    padding: dp(14), 0
+    canvas.before:
+        Color:
+            rgba: 1, 1, 1, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(16)]
+        Color:
+            rgba: 0.85, 0.88, 0.86, 1
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, dp(16))
+            width: 1.1
+    TextInput:
+        id: ti
+        text: root.text
+        hint_text: root.hint_text
+        font_name: "fonts/Pretendard-semiBold.ttf"
+        font_size: dp(16)
+        background_normal: ""
+        background_active: ""
+        background_color: 0,0,0,0
+        foreground_color: 0.08, 0.18, 0.16, 1
+        cursor_color: 0.10, 0.27, 0.23, 1
+        padding: 0, (self.height - self.line_height) / 2
+        multiline: False
+        on_text: root.text = self.text
+
+<PrimaryRoundBtn@Button>:
+    text: ""
+    font_name: "fonts/Pretendard-semiBold.ttf"
+    font_size: dp(16)
+    background_normal: ""
+    background_color: 0,0,0,0
+    color: 1,1,1,1
+    size_hint: 1, None
+    height: dp(54)
+    canvas.before:
+        Color:
+            rgba: 0.10, 0.27, 0.23, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(18)]
+
+<GhostBtn@Button>:
+    text: ""
+    font_name: "fonts/Pretendard-semiBold.ttf"
+    font_size: dp(16)
+    background_normal: ""
+    background_color: 0,0,0,0
+    color: 0.10, 0.27, 0.23, 1
+    size_hint: 1, None
+    height: dp(54)
+    canvas.before:
+        Color:
+            rgba: 1, 1, 1, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(18)]
+        Color:
+            rgba: 0.10, 0.27, 0.23, 0.18
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, dp(18))
+            width: 1.2

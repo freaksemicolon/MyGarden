@@ -1,0 +1,91 @@
+<LoginScreen>:
+    FloatLayout:
+
+        Image:
+            source: "assets/login/bg_Gradation.png"
+            fit_mode: "fill" 
+            pos: self.pos
+            size: self.size
+
+        Label:
+            text: "어딜Garden"
+            color: 0.043, 0.169, 0.149, 1
+            font_name: "fonts/Pretendard-semiBold.ttf"
+            font_size: dp(38)
+            bold: True
+            size_hint: None, None
+            size: self.texture_size
+            pos_hint: {"center_x": 0.5, "center_y": 0.74}
+
+        RoundInput:
+            pos_hint: {"center_x": 0.5, "center_y": 0.62}
+            hint_text: "email@domain.com"
+            id: username
+            
+
+        RoundInput:
+            pos_hint: {"center_x": 0.5, "center_y": 0.55}
+            hint_text: "비밀번호"
+            password: True
+            password_mask: "●"
+            id: password
+        
+        RoundDarkButton:
+            text: "로그인"
+            pos_hint: {"center_x": 0.5, "center_y": 0.45}
+            on_release: root.on_login_pressed()
+        
+        BoxLayout:
+            orientation: "horizontal"
+            spacing: dp(10)
+            size_hint: None, None
+            width: dp(320)
+            height: dp(24)
+            pos_hint: {"center_x": 0.5, "center_y": 0.35}
+
+            Widget:
+                canvas:
+                    Color:
+                        rgba: 0.45, 0.5, 0.5, 1
+                    Line:
+                        points: self.x, self.center_y, self.right, self.center_y
+                        width: 1
+
+            Label:
+                text: "또는"
+                font_name: "fonts/Pretendard-semiBold.ttf"
+                size_hint_x: None
+                width: dp(44)
+                font_size: dp(13)
+                color: 0.30, 0.35, 0.35, 1
+
+            Widget:
+                canvas:
+                    Color:
+                        rgba: 0.45, 0.5, 0.5, 1
+                    Line:
+                        points: self.x, self.center_y, self.right, self.center_y
+                        width: 1
+
+        BoxLayout:
+            spacing: dp(22)
+            size_hint: None, None
+            width: self.minimum_width
+            height: dp(60)
+            pos_hint: {"center_x": 0.5, "center_y": 0.25}
+
+            SocialIconButton:
+                source: "assets/login/kakao.png"
+                #on_release: root.on_social_login("kakao")
+
+            SocialIconButton:
+                source: "assets/login/naver.png"
+                #on_release: root.on_social_login("naver")
+
+            SocialIconButton:
+                source: "assets/login/apple.png"
+                #on_release: root.on_social_login("apple")
+
+            SocialIconButton:
+                source: "assets/login/google.png"
+                #on_release: root.on_social_login("google")

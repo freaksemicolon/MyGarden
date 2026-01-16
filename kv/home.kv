@@ -1,0 +1,258 @@
+#:import dp kivy.metrics.dp
+#:import StencilView kivy.uix.stencilview.StencilView
+
+<HomeScreen>:
+    FloatLayout:
+        canvas.before:
+            Color:
+                rgba: 0.95, 0.96, 0.95, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: ("{} 님의 작은 정원".format(root.display_name) if root.display_name else "나의 작은 정원")
+            font_name: "fonts/Pretendard-semiBold.ttf"
+            font_size: dp(22)
+            bold: True
+            color: 0.08, 0.18, 0.16, 1
+            size_hint: None, None
+            size: self.texture_size
+            pos_hint: {"x": 0.07, "center_y": 0.93}
+
+        Button:
+            text: "+"
+            font_size: dp(26)
+            size_hint: None, None
+            size: dp(54), dp(54)
+            pos_hint: {"right": 0.93, "center_y": 0.93}
+            background_normal: ""
+            background_color: 0,0,0,0
+            on_release: root.on_add_pressed()
+            canvas.before:
+                Color:
+                    rgba: 0.10, 0.27, 0.23, 1
+                Ellipse:
+                    pos: self.pos
+                    size: self.size
+
+        RecycleView:
+            id: rv
+            size_hint: 1, None
+            height: self.parent.height - dp(160)
+            pos_hint: {"x": 0, "y": 0.12}
+            data: root.plants
+            viewclass: "PlantCard"
+
+            RecycleBoxLayout:
+                orientation: "vertical"
+                default_size: None, dp(122)
+                default_size_hint: 1, None
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(16)
+                padding: dp(20), dp(10), dp(20), dp(20)
+
+        BoxLayout:
+            size_hint: 1, None
+            height: dp(78)
+            pos_hint: {"x": 0, "y": 0}
+            padding: dp(24), dp(12)
+            spacing: dp(80)
+
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 0.92
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(22), dp(22), 0, 0]
+
+
+<NavIcon@Button>:
+    text: ""
+    font_name: "fonts/Pretendard-semiBold.ttf"
+    background_normal: ""
+    background_color: 0,0,0,0
+    font_size: dp(22)
+    color: 0.10, 0.27, 0.23, 1
+
+
+<PlantCard@ButtonBehavior+BoxLayout>:
+    plant_id: ""
+    name: ""
+    species: ""
+    img: ""
+    health: 0
+    growth: 0
+
+    orientation: "horizontal"
+    size_hint_y: None
+    height: dp(122)
+    padding: dp(12)
+    spacing: dp(12)
+
+    canvas.before:
+        Color:
+            rgba: 1, 1, 1, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(18)]
+
+    StencilView:
+        size_hint: None, None
+        size: dp(96), dp(96)
+
+        canvas.before:
+            Color:
+                rgba: 0.92, 0.93, 0.92, 1
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [dp(14)]
+
+        AsyncImage:
+            source: root.img if root.img else ""
+            pos: self.parent.pos
+            size: self.parent.size
+            allow_stretch: True
+            keep_ratio: True
+
+    BoxLayout:
+        orientation: "vertical"
+        spacing: dp(8)
+
+        FloatLayout:
+            size_hint_y: None
+            height: dp(44)
+
+            BoxLayout:
+                orientation: "vertical"
+                size_hint: None, None
+                width: self.parent.width - dp(82)
+                height: dp(44)
+                pos_hint: {"x": 0, "center_y": 0.5}
+                spacing: dp(2)
+
+                Label:
+                    text: str(root.name) if root.name is not None else ""
+                    font_name: "fonts/Pretendard-semiBold.ttf"
+                    font_size: dp(18)
+                    bold: True
+                    color: 0.08, 0.18, 0.16, 1
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.width, None
+                    shorten: True
+                    shorten_from: "right"
+                    max_lines: 1
+
+                Label:
+                    text: str(root.species) if root.species is not None else ""
+                    font_name: "fonts/Pretendard-semiBold.ttf"
+                    font_size: dp(12)
+                    color: 0.30, 0.38, 0.35, 1
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.width, None
+                    shorten: True
+                    shorten_from: "right"
+                    max_lines: 1
+
+            Button:
+                text: "상세 분석"
+                font_name: "fonts/Pretendard-semiBold.ttf"
+                size_hint: None, None
+                size: dp(74), dp(24)
+                font_size: dp(11)
+                background_normal: ""
+                background_color: 0,0,0,0
+                color: 0.10, 0.27, 0.23, 1
+                pos_hint: {"right": 1, "center_y": 0.5}
+                on_release: app.on_open_detail(root.plant_id)
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(44)
+            spacing: dp(8)
+
+            SmallRound:
+                text: "☀"
+                size_hint: None, None
+                size: dp(34), dp(34)
+
+            SmallRound:
+                text: "💧"
+                size_hint: None, None
+                size: dp(34), dp(34)
+
+            StatPill:
+                value: root.health
+                label: "건강 점수"
+
+            StatPill:
+                value: root.growth
+                label: "생장률"
+
+
+<SmallRound@Label>:
+    text: ""
+    font_name: "fonts/Pretendard-semiBold.ttf"
+    size_hint: None, None
+    size: dp(34), dp(34)
+    font_size: dp(16)
+    color: 0.10, 0.27, 0.23, 1
+    halign: "center"
+    valign: "middle"
+    text_size: self.size
+
+    canvas.before:
+        Color:
+            rgba: 0.94, 0.95, 0.95, 1
+        Ellipse:
+            pos: self.pos
+            size: self.size
+
+
+<StatPill@BoxLayout>:
+    value: 0
+    label: ""
+    orientation: "vertical"
+    size_hint_x: 1
+    spacing: dp(2)
+
+    FloatLayout:
+        size_hint_y: None
+        height: dp(44)
+
+        canvas.before:
+            Color:
+                rgba: 0.93, 0.96, 0.94, 1
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [dp(22)]
+
+        Label:
+            text: "{:.1f}".format(float(root.value)) if root.value is not None else "0.0"
+            font_name: "fonts/Pretendard-semiBold.ttf"
+            font_size: dp(14)
+            bold: True
+            color: 0.08, 0.18, 0.16, 1
+            pos_hint: {"center_x": 0.5, "center_y": 0.58}
+            shorten: True
+            shorten_from: "right"
+            max_lines: 1
+
+    Label:
+        text: str(root.label) if root.label is not None else ""
+        font_name: "fonts/Pretendard-semiBold.ttf"
+        font_size: dp(11)
+        color: 0.30, 0.38, 0.35, 1
+        halign: "center"
+        valign: "middle"
+        text_size: self.size
+        shorten: True
+        shorten_from: "right"
+        max_lines: 1

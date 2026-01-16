@@ -1,0 +1,98 @@
+#:import dp kivy.metrics.dp
+
+<RoundInput>:
+    size_hint: None, None
+    size: dp(300), dp(38)
+    padding: dp(1)
+
+    canvas.before:
+        Color:
+            rgba: 1, 1, 1, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [14, 14, 14, 14]
+
+        Color:
+            rgba: 0.85, 0.88, 0.86, 1
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, 14)
+            width: 1.2
+
+    TextInput:
+        id: input
+        text: root.text       
+        on_text: root.text = self.text   
+        hint_text: root.hint_text
+        password: root.password
+
+        background_normal: ""
+        background_active: ""
+        background_disabled_normal: ""
+        background_color: 0, 0, 0, 0
+
+        hint_text_color: 0.51, 0.51, 0.51, 1
+        font_name: "fonts/Pretendard-Medium.ttf"
+        foreground_color: 0.05, 0.17, 0.15, 1
+        cursor_color: 0.05, 0.17, 0.15, 1
+
+        multiline: False
+        padding: dp(12), dp(10)
+        font_size: dp(12)
+
+
+<RoundDarkButton@Button>:
+
+    size_hint: None, None
+    size: dp(300), dp(38)
+
+    background_normal: ""
+    background_down: ""
+    background_color: 0, 0, 0, 0
+
+    font_name: "fonts/Pretendard-Medium.ttf"
+    font_size: dp(16)
+    color: 1, 1, 1, 1
+    bold: True
+
+    halign: "center"
+    valign: "middle"
+    text_size: self.size
+
+    _bg_normal: (0.043, 0.169, 0.149, 1)
+    _bg_down: (0.055, 0.200, 0.180, 1)
+    _bg_disabled: (0.043, 0.169, 0.149, 0.45)
+
+    canvas.before:
+        Color:
+            rgba: self._bg_disabled if self.disabled else (self._bg_down if self.state == "down" else self._bg_normal)
+        RoundedRectangle:
+            pos: (self.x, self.y - dp(1)) if self.state == "down" and not self.disabled else self.pos
+            size: self.size
+            radius: [dp(14), dp(14), dp(14), dp(14)]
+
+        Color:
+            rgba: 0, 0, 0, 0.14
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, dp(14))
+            width: 1.0
+
+        Color:
+            rgba: 1, 1, 1, 0.10
+        Line:
+            points: [self.x + dp(10), self.top - dp(1), self.right - dp(10), self.top - dp(1)]
+            width: 1.0
+
+<SocialIconButton@Button>:
+    source: ""
+    size_hint: None, None
+    size: dp(45), dp(45)
+    background_normal: ""
+    background_color: 0, 0, 0, 0
+
+    Image:
+        source: root.source
+        size: root.size
+        pos: root.pos
+        fit_mode: "contain"
+

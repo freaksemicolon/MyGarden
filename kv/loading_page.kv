@@ -1,0 +1,26 @@
+#:import dp kivy.metrics.dp
+
+<LoadingScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.043, 0.169, 0.149, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    Label:
+        text: "어딜Garden"
+        color: 0.855, 0.945, 0.871, 1
+        font_name: "fonts/Pretendard-semiBold.ttf"
+        font_size: dp(38)
+        bold: True
+        size_hint: None, None
+        size: self.texture_size
+        pos_hint: {"center_x": 0.5, "center_y": 0.6}
+
+    Image:
+        source: "assets/loading_page/rootiveLOGO.png"
+        size_hint: None, None
+        size: dp(170), dp(170)
+        fit_mode: "contain"
+        pos_hint: {"center_x": 0.5, "center_y": 0.23}

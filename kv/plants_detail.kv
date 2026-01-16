@@ -1,0 +1,246 @@
+#:import dp kivy.metrics.dp
+#:import StencilView kivy.uix.stencilview.StencilView
+
+<PlantDetailScreen>:
+    FloatLayout:
+        canvas.before:
+            Color:
+                rgba: 0.95, 0.96, 0.95, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Button:
+            text: "‹"
+            size_hint: None, None
+            size: dp(44), dp(44)
+            pos_hint: {"x": 0.05, "top": 0.97}
+            background_normal: ""
+            background_color: 1,1,1,0.9
+            color: 0.08, 0.18, 0.16, 1
+            on_release: root.go_back()
+            canvas.before:
+                Color:
+                    rgba: 1,1,1,0.9
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(16)]
+
+        Label:
+            text: root.plant_name
+            font_name: "fonts/Pretendard-semiBold.ttf"
+            font_size: dp(22)
+            color: 0.08, 0.18, 0.16, 1
+            size_hint: None, None
+            size: self.texture_size
+            pos_hint: {"x": 0.18, "top": 0.962}
+
+        Label:
+            text: root.species
+            font_name: "fonts/Pretendard-semiBold.ttf"
+            font_size: dp(14)
+            color: 0.30, 0.38, 0.35, 1
+            size_hint: None, None
+            size: self.texture_size
+            pos_hint: {"x": 0.18, "top": 0.92}
+
+        BoxLayout:
+            orientation: "vertical"
+            size_hint: 1, None
+            height: dp(620)
+            pos_hint: {"center_x": 0.5, "y": 0.06}
+            padding: dp(20)
+            spacing: dp(16)
+
+            BoxLayout:
+                size_hint_y: None
+                height: dp(118)
+                padding: dp(16)
+                spacing: dp(14)
+                canvas.before:
+                    Color:
+                        rgba: 1,1,1,1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(20)]
+
+                StencilView:
+                    size_hint: None, None
+                    size: dp(86), dp(86)
+
+                    canvas.before:
+                        Color:
+                            rgba: 0.92, 0.93, 0.92, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(16)]
+
+                    AsyncImage:
+                        source: root.img if root.img else ""
+                        pos: self.parent.pos
+                        size: self.parent.size
+                        allow_stretch: True
+                        keep_ratio: True
+
+                BoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(6)
+
+                    Label:
+                        text: root.plant_name
+                        font_name: "fonts/Pretendard-semiBold.ttf"
+                        font_size: dp(20)
+                        bold: True
+                        color: 0.08, 0.18, 0.16, 1
+                        halign: "left"
+                        valign: "middle"
+                        text_size: self.size
+
+                    Label:
+                        text: root.species
+                        font_name: "fonts/Pretendard-semiBold.ttf"
+                        font_size: dp(13)
+                        color: 0.30, 0.38, 0.35, 1
+                        halign: "left"
+                        valign: "middle"
+                        text_size: self.size
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(22)
+                        spacing: dp(10)
+
+                        Label:
+                            text: "상태"
+                            font_name: "fonts/Pretendard-semiBold.ttf"
+                            font_size: dp(12)
+                            color: 0.30, 0.38, 0.35, 1
+                            size_hint_x: None
+                            width: dp(46)
+
+                        Label:
+                            text: root.status if root.status else "-"
+                            font_name: "fonts/Pretendard-semiBold.ttf"
+                            font_size: dp(12)
+                            color: 0.08, 0.18, 0.16, 1
+
+            BoxLayout:
+                size_hint_y: None
+                height: dp(84)
+                spacing: dp(14)
+
+                BoxLayout:
+                    orientation: "vertical"
+                    padding: dp(14)
+                    canvas.before:
+                        Color:
+                            rgba: 0.93, 0.96, 0.94, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(18)]
+
+                    Label:
+                        text: "건강 점수"
+                        font_name: "fonts/Pretendard-semiBold.ttf"
+                        font_size: dp(12)
+                        color: 0.30, 0.38, 0.35, 1
+
+                    Label:
+                        text: "{:.1f}".format(root.health)
+                        font_name: "fonts/Pretendard-semiBold.ttf"
+                        font_size: dp(22)
+                        bold: True
+                        color: 0.08, 0.18, 0.16, 1
+
+                BoxLayout:
+                    orientation: "vertical"
+                    padding: dp(14)
+                    canvas.before:
+                        Color:
+                            rgba: 0.93, 0.96, 0.94, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(18)]
+
+                    Label:
+                        text: "생장률"
+                        font_name: "fonts/Pretendard-semiBold.ttf"
+                        font_size: dp(12)
+                        color: 0.30, 0.38, 0.35, 1
+
+                    Label:
+                        text: "{:.1f}".format(root.growth)
+                        font_name: "fonts/Pretendard-semiBold.ttf"
+                        font_size: dp(22)
+                        bold: True
+                        color: 0.08, 0.18, 0.16, 1
+
+            BoxLayout:
+                size_hint_y: None
+                height: dp(44)
+                spacing: dp(10)
+
+                Button:
+                    text: "분석하기"
+                    font_name: "fonts/Pretendard-semiBold.ttf"
+                    font_size: dp(14)
+                    background_normal: ""
+                    background_color: 0,0,0,0
+                    color: 1,1,1,1
+                    on_release: root.on_analyze_pressed()
+                    canvas.before:
+                        Color:
+                            rgba: 0.10, 0.27, 0.23, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(18)]
+
+                Label:
+                    text: root.loading_text
+                    font_name: "fonts/Pretendard-semiBold.ttf"
+                    font_size: dp(12)
+                    color: 0.30, 0.38, 0.35, 1
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+
+            BoxLayout:
+                orientation: "vertical"
+                padding: dp(16)
+                spacing: dp(8)
+                canvas.before:
+                    Color:
+                        rgba: 1,1,1,1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(20)]
+
+                Label:
+                    text: "AI 코멘트"
+                    font_name: "fonts/Pretendard-semiBold.ttf"
+                    font_size: dp(14)
+                    color: 0.08, 0.18, 0.16, 1
+                    size_hint_y: None
+                    height: dp(18)
+
+                ScrollView:
+                    do_scroll_x: False
+                    bar_width: dp(6)
+
+                    Label:
+                        text: root.analysis_reply if root.analysis_reply else "아직 분석 전이야. 위의 '분석하기'를 눌러줘!"
+                        font_name: "fonts/Pretendard-semiBold.ttf"
+                        font_size: dp(13)
+                        color: 0.30, 0.38, 0.35, 1
+                        halign: "left"
+                        valign: "top"
+                        text_size: self.width, None
+                        size_hint_y: None
+                        height: self.texture_size[1]

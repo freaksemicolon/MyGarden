@@ -1,0 +1,143 @@
+<AddPlantScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(20)
+        spacing: dp(14)
+
+        canvas.before:
+            Color:
+                rgba: 0.95, 0.96, 0.95, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # ===== 상단 바 (고정 높이) =====
+        BoxLayout:
+            size_hint_y: None
+            height: dp(92)
+            orientation: "vertical"
+            spacing: dp(6)
+
+            Label:
+                id: step_title
+                text: "사진 찍기"
+                font_name: "fonts/Pretendard-semiBold.ttf"
+                font_size: dp(22)
+                bold: True
+                color: 0.08, 0.18, 0.16, 1
+                size_hint_y: None
+                height: self.texture_size[1]
+
+            Button:
+                text: "←"
+                font_name: "fonts/Pretendard-semiBold.ttf"
+                font_size: dp(22)
+                size_hint: None, None
+                size: dp(48), dp(48)
+                background_normal: ""
+                background_color: 0,0,0,0
+                color: 0.10, 0.27, 0.23, 1
+                on_release: root.go_back()
+
+        # ===== 본문 (남은 공간 전부) =====
+        ScreenManager:
+            id: stepper
+            size_hint_y: 1
+
+            Screen:
+                name: "step_camera"
+                BoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(14)
+
+                    # ✅ 흰 카드: 남은 공간을 먹되, 최소 높이를 보장
+                    BoxLayout:
+                        size_hint_y: 1
+                        minimum_height: dp(260)
+                        padding: dp(14)
+
+                        canvas.before:
+                            Color:
+                                rgba: 1, 1, 1, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [dp(18)]
+
+
+                    PrimaryRoundBtn:
+                        text: "사진 선택하기"
+                        size_hint_y: None
+                        height: dp(54)
+                        on_release: root.pick_photo()
+
+                    Label:
+                        id: status
+                        text: ""
+                        font_name: "fonts/Pretendard-semiBold.ttf"
+                        font_size: dp(12)
+                        color: 0.35, 0.25, 0.25, 1
+                        size_hint_y: None
+                        height: dp(18)
+
+            Screen:
+                name: "step_info"
+                BoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(14)
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(220)
+                        padding: dp(14)
+                        canvas.before:
+                            Color:
+                                rgba: 1, 1, 1, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [dp(18)]
+
+                        Image:
+                            source: root.photo_path if root.photo_path else ""
+                            allow_stretch: True
+                            keep_ratio: True
+
+                    Label:
+                        text: "식물명 (종)"
+                        font_name: "fonts/Pretendard-semiBold.ttf"
+                        font_size: dp(13)
+                        color: 0.30, 0.38, 0.35, 1
+                        size_hint_y: None
+                        height: dp(18)
+
+                    loginRoundInput:
+                        id: species
+                        hint_text: "예) 몬스테라, 산세베리아"
+
+                    Label:
+                        text: "식물 별명"
+                        font_name: "fonts/Pretendard-semiBold.ttf"
+                        font_size: dp(13)
+                        color: 0.30, 0.38, 0.35, 1
+                        size_hint_y: None
+                        height: dp(18)
+
+                    loginRoundInput:
+                        id: nickname
+                        hint_text: "예) 몬몬이, 사니"
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(54)
+                        spacing: dp(10)
+
+                        GhostBtn:
+                            text: "다시 찍기"
+                            on_release:
+                                root.ids.stepper.current = "step_camera"
+                                root.ids.step_title.text = "사진 찍기"
+
+                        PrimaryRoundBtn:
+                            text: "완료"
+                            on_release: root.submit()
